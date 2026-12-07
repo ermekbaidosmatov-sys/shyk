@@ -1,11 +1,11 @@
 {
-    "name": "Окурман",
-    "short_name": "Окурман",
+    "name": "SHYK",
+    "short_name": "SHYK",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FAF7F2",
     "theme_color": "#8B4A2F",
-    "description": "Окурман — мугалимдер, ата-энелер жана окуучулар үчүн китепкана, атайын материалдар, ЖРТ тесттери жана макалалар.",
+    "description": "SHYK (Шык) — билим экосистемасы. Мугалимдер, ата-энелер жана окуучулар үчүн китепкана, атайын материалдар, ЖРТ тесттери жана макалалар.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

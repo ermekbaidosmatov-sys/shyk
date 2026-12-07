@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окурман — китептер, атайын материалдар жана ЖРТга даярдык</title>
+<meta name="description" content="Окурман — мугалимдер, ата-энелер жана окуучулар үчүн кыргызча окуу тиркемеси: китепкана, сабак пландары, интерактивдүү ЖРТ тесттери, макалалар, Балдар журналы жана сөз карточкалары.">
+<meta name="theme-color" content="#6C3BF5">
+<meta property="og:title" content="Окурман — окуу жана билим тиркемеси">
+<meta property="og:description" content="Китепкана, сабак пландары, ЖРТ тесттери, макалалар жана сөз карточкалары. Android'ге жүктөп алыңыз же браузерден ачыңыз.">
+<meta property="og:image" content="https://ermekbaidosmatov-sys.github.io/okurman-web/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+  :root{--ink:#1f1a3d;--muted:#6b6785;--bg:#f7f5ff;--card:#fff;--line:#e8e4f6;--violet:#6c3bf5;--pink:#f0457f;--orange:#ff9a2e;--green:#16a37b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(247,245,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:700;font-size:15px}
+  nav a:hover{color:var(--violet)}
+  @media(max-width:640px){nav .hide-sm{display:none}}
+  .hero{background:linear-gradient(120deg,#6c3bf5 0%,#b33de0 40%,#f0457f 70%,#ff9a2e 100%);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 16px;font-weight:900;letter-spacing:-.5px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);opacity:.95;margin:0 0 26px;max-width:540px}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-weight:800;font-size:13px;margin-bottom:18px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:16px;font-weight:900;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn-apk{background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(31,26,61,.25)}
+  .btn-web{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.7)}
+  .btn-dark{background:var(--violet);color:#fff;box-shadow:0 10px 26px rgba(108,59,245,.35)}
+  .btn-ghost{background:#fff;color:var(--violet);border:2px solid var(--violet)}
+  .meta{margin-top:14px;font-size:14px;opacity:.9}
+  .phones{position:relative;height:520px}
+  .phone{position:absolute;width:230px;border-radius:30px;border:7px solid #15122b;background:#15122b;box-shadow:0 30px 60px rgba(20,10,60,.45);overflow:hidden}
+  .phone img{display:block;width:100%;height:auto;border-radius:22px}
+  .phone.p1{left:8%;top:30px;transform:rotate(-6deg)}
+  .phone.p2{right:6%;top:0;transform:rotate(5deg);z-index:2}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.phones{height:440px;max-width:430px;margin:0 auto;width:100%}.phone{width:190px}}
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;font-weight:900;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 34px;font-size:17px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 20px rgba(60,40,140,.06)}
+  .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:19px;font-weight:900}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:800px){.who{grid-template-columns:1fr}}
+  .who .card{border-top:5px solid var(--violet)}
+  .who .card:nth-child(2){border-top-color:var(--pink)}
+  .who .card:nth-child(3){border-top-color:var(--orange)}
+  .shots{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+  .shots figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
+  .shots img{width:220px;border-radius:24px;border:6px solid #15122b;background:#15122b;display:block;box-shadow:0 14px 30px rgba(20,10,60,.18)}
+  .shots figcaption{text-align:center;font-weight:800;margin-top:10px;color:var(--muted);font-size:14px}
+  .dl{background:linear-gradient(135deg,#1f1a3d,#3a2a7a);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  .dl .sub{color:#d9d4f5}
+  .dl ol{margin:0;padding-left:22px;color:#e9e6ff}
+  .dl ol li{margin-bottom:8px}
+  @media(max-width:800px){.dl{grid-template-columns:1fr;padding:28px}}
+  .note{font-size:14px;color:#cfc8f5;margin-top:14px}
+  footer{padding:34px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Окурман</a>
+    <nav>
+      <a class="hide-sm" href="#features">Мүмкүнчүлүктөр</a>
+      <a class="hide-sm" href="#screens">Сүрөттөр</a>
+      <a href="#download">Жүктөп алуу</a>
+      <a href="app/">Ачуу</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">Кыргызча окуу тиркемеси</span>
+      <h1>Окуу, үйрөнүү жана ЖРТга даярдануу бир жерде</h1>
+      <p class="lead">Окурман — мугалимдер, ата-энелер жана окуучулар үчүн китепкана, даяр сабак пландары, интерактивдүү ЖРТ тесттери, кызыктуу макалалар жана сөз жаттоочу карточкалар.</p>
+      <div class="cta">
+        <a class="btn btn-apk" id="apk-hero" href="https://github.com/ermekbaidosmatov-sys/okurman-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.77 0-3.43.4-4.92 1.04L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+          Android үчүн APK жүктөп алуу
+        </a>
+        <a class="btn btn-web" href="app/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+          Браузерден ачуу
+        </a>
+      </div>
+      <div class="meta" id="apk-meta">Акысыз · Android 7.0 жана андан жогору</div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="img/library.jpg" alt=""></div>
+      <div class="phone p2"><img src="img/home.jpg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Окурманда эмне бар?</h2>
+    <p class="sub">Окуу жана сабак берүү үчүн керектүү нерселер — кыргыз тилинде, телефондо да, компьютерде да.</p>
+    <div class="grid">
+      <div class="card"><div class="ic" style="background:#efe9ff">📚</div><h3>Китепкана</h3><p>Балдар китептери, окуу куралдары жана көркөм адабият. Акысыз китептер дароо ачылат, акылуу китептердин алгачкы беттерин көрүүгө болот.</p></div>
+      <div class="card"><div class="ic" style="background:#ffe9f0">🎓</div><h3>Атайын материалдар</h3><p>Мугалимдер үчүн даяр сабак пландары жана ЖРТ тесттери. Беттерин слайд сыяктуу барактап көрөсүз.</p></div>
+      <div class="card"><div class="ic" style="background:#fff2e2">✅</div><h3>Интерактивдүү ЖРТ тести</h3><p>150 суроо, бөлүмдөр боюнча, ар бир жооптон кийин туура же ката экени дароо көрүнөт.</p></div>
+      <div class="card"><div class="ic" style="background:#e3f7f0">📰</div><h3>Электрондук журнал</h3><p>Билим, илим, университеттер жана пайдалуу кеңештер боюнча 100дөн ашык макала. Ар жума сайын жаңылары кошулат.</p></div>
+      <div class="card"><div class="ic" style="background:#e6f0ff">🧸</div><h3>Балдар журналы</h3><p>Жомоктор, табышмактар жана кызыктуу фактылар — жашына жараша тандалат.</p></div>
+      <div class="card"><div class="ic" style="background:#fff7d6">🗂️</div><h3>Стикерлер жана карточкалар</h3><p>Сөз жаттоо үчүн түстүү стикерлер жана «Үйрөнүү» карточкалары: кайталоо убактысын тиркеме өзү эсептейт.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Ким үчүн?</h2>
+    <p class="sub">Тиркемени ачканда ролуңузду тандайсыз — башкы бет ошого жараша түзүлөт.</p>
+    <div class="who">
+      <div class="card"><h3>Мугалимдер</h3><p>Даяр сабак пландары, тесттер, стикер-үлгүлөр жана мугалимдерге арналган макалалар.</p></div>
+      <div class="card"><h3>Ата-энелер</h3><p>Балдардын профилдери, окуу прогресси, балдар китептери жана Балдар журналы.</p></div>
+      <div class="card"><h3>Окуучулар</h3><p>Жашына ылайык китептер, ЖРТга даярдык, университеттер жана кесиптер тууралуу материалдар.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:0">
+  <div class="wrap">
+    <h2>Тиркеме кандай көрүнөт</h2>
+    <p class="sub">Сүрөттөрдү капталга жылдырып көрүңүз.</p>
+    <div class="shots">
+      <figure><img loading="lazy" src="img/home.jpg" alt="Башкы бет"><figcaption>Башкы бет</figcaption></figure>
+      <figure><img loading="lazy" src="img/library.jpg" alt="Китепкана"><figcaption>Китепкана</figcaption></figure>
+      <figure><img loading="lazy" src="img/special.jpg" alt="Атайын материалдар"><figcaption>Атайын материалдар</figcaption></figure>
+      <figure><img loading="lazy" src="img/quiz.jpg" alt="ЖРТ тести"><figcaption>ЖРТ тести</figcaption></figure>
+      <figure><img loading="lazy" src="img/journal.jpg" alt="Журнал"><figcaption>Журнал</figcaption></figure>
+      <figure><img loading="lazy" src="img/stickers.jpg" alt="Стикерлер"><figcaption>Стикерлер</figcaption></figure>
+      <figure><img loading="lazy" src="img/cards.jpg" alt="Карточкалар"><figcaption>Сөз карточкалары</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="dl">
+      <div>
+        <h2>Android'ге орнотуу</h2>
+        <p class="sub">Окурман азырынча Play Market'те жок, APK файлы түз ушул жерден жүктөлөт. Жаңы версия чыкканда тиркеменин өзү «Жаңыртуу» деп эскертет.</p>
+        <ol>
+          <li>«APK жүктөп алуу» баскычын басыңыз.</li>
+          <li>Жүктөлгөн файлды ачыңыз.</li>
+          <li>Телефон сураса, «Белгисиз булактардан орнотууга» уруксат бериңиз.</li>
+          <li>«Орнотуу» баскычын басыңыз — бүттү!</li>
+        </ol>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a class="btn btn-apk" id="apk-bottom" href="https://github.com/ermekbaidosmatov-sys/okurman-releases/releases/latest">APK жүктөп алуу</a>
+        <a class="btn btn-web" href="app/">Браузерден ачуу</a>
+        <div class="note" id="apk-note">iPhone же компьютерде Окурманды браузерден колдоно аласыз.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Окурман · Окурман тиркемеси үчүн атайын түзүлгөн · <a href="app/">Браузерден ачуу</a></div>
+</footer>
+
+<script>
+// Always link the newest APK from the public releases page.
+(function () {
+  var fallback = 'https://github.com/ermekbaidosmatov-sys/okurman-releases/releases/download/v3.20.0%2B55/okurman-v3.20.0.apk';
+  function set(url, ver, mb) {
+    ['apk-hero', 'apk-bottom'].forEach(function (id) { var a = document.getElementById(id); if (a) a.href = url; });
+    if (ver) document.getElementById('apk-meta').textContent = 'Акысыз · версия ' + ver + (mb ? ' · ' + mb + ' МБ' : '') + ' · Android 7.0+';
+  }
+  set(fallback, '3.20.0');
+  fetch('https://api.github.com/repos/ermekbaidosmatov-sys/okurman-releases/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.assets) return;
+      var apk = j.assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+      if (apk) set(apk.browser_download_url, (j.tag_name || '').replace(/^v/, '').split('+')[0], Math.round(apk.size / 1048576));
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
